@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京 - 帝都风韵</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent-blue: #2997ff;
+            --card-bg: #1d1d1f;
+            --nav-bg: rgba(0, 0, 0, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 48px;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-content {
+            max-width: 980px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .nav-content a {
+            color: #e8e8ed;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-content a:hover {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=2070&auto=format&fit=crop'); /* 北京天际线 */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            z-index: -1;
+            transform: scale(1.1);
+            transition: transform 10s ease;
+        }
+
+        .hero:hover .hero-bg {
+            transform: scale(1);
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #fff, #b6b6b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 150px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 56px;
+            line-height: 1.07143;
+            font-weight: 600;
+            letter-spacing: -0.005em;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #d0d0d0 0%, #6e6e73 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Bento Grid Layout */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: opacity 0.5s;
+        }
+
+        .card:hover .card-image {
+            opacity: 0.5;
+        }
+
+        .card-content {
+            position: relative;
+            padding: 40px;
+            z-index: 2;
+        }
+
+        .card h3 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 19px;
+            color: #cccccc;
+            line-height: 1.4;
+            max-width: 80%;
+        }
+
+        .full-width {
+            grid-column: span 2;
+            height: 700px;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+            background-color: #111;
+        }
+
+        .cta-btn {
+            background-color: #0071e3;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #0077ed;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1d1d1f;
+            color: var(--text-secondary);
+            padding: 40px 20px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 48px; }
+            .hero p { font-size: 21px; }
+            .section-title { font-size: 36px; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; height: 500px; }
+            .card { height: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" style="font-weight: 600;"> Beijing</a>
+            <div style="display: flex; gap: 20px;">
+                <a href="#history">历史</a>
+                <a href="#modern">现代</a>
+                <a href="#food">美食</a>
+                <a href="#art">艺术</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="fade-in">
+            <h1>北京</h1>
+            <p>古老与现代的交响。</p>
+        </div>
+    </section>
+
+    <section class="section" id="history">
+        <h2 class="section-title fade-in">三千年的<span class="text-gradient">厚重回响</span>。</h2>
+        
+        <div class="bento-grid">
+            <div class="card full-width fade-in">
+                <img src="https://images.unsplash.com/photo-1599571234909-29ed5d1321d6?q=80&w=2070&auto=format&fit=crop" alt="Forbidden City" class="card-image">
+                <div class="card-content">
+                    <h3>紫禁城</h3>
+                    <p>漫步于红墙黄瓦之间，感受昔日帝王的威严与辉煌。每一块砖，都诉说着历史。</p>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1508964942454-1a5628444869?q=80&w=2070&auto=format&fit=crop" alt="Great Wall" class="card-image">
+                <div class="card-content">
+                    <h3>长城</h3>
+                    <p>蜿蜒于群山之巅，中华民族坚韧精神的永恒象征。</p>
+                </div>
+            </div>
+
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1540202403-b7ce9be43155?q=80&w=1974&auto=format&fit=crop" alt="Temple of Heaven" class="card-image">
+                <div class="card-content">
+                    <h3>天坛</h3>
+                    <p>古代祭天建筑的巅峰之作，人与苍穹的对话。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="modern">
+        <h2 class="section-title fade-in">超乎想象的<span class="text-gradient">现代脉动</span>。</h2>
+        
+        <div class="bento-grid">
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1569683795645-b62e50fbf103?q=80&w=1974&auto=format&fit=crop" alt="CBD Skyline" class="card-image">
+                <div class="card-content">
+                    <h3>CBD 天际线</h3>
+                    <p>摩天大楼拔地而起，见证着这座城市的经济腾飞。</p>
+                </div>
+            </div>
+            
+            <div class="card fade-in">
+                <img src="https://images.unsplash.com/photo-1633612345360-457321569183?q=80&w=2070&auto=format&fit=crop" alt="Birds Nest" class="card-image">
+                <div class="card-content">
+                    <h3>双奥之城</h3>
+                    <p>鸟巢与水立方，科技与艺术的完美结合。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="food">
+        <div class="card full-width fade-in" style="height: 800px;">
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=2029&auto=format&fit=crop" alt="Peking Duck" class="card-image">
+            <div class="card-content">
+                <h3 style="font-size: 48px;">舌尖上的京味</h3>
+                <p style="font-size: 24px;">从酥脆的烤鸭到地道的炸酱面，每一口都是文化的传承。在这里，味蕾将得到极致的满足。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="fade-in">
+            <h2 style="font-size: 48px; margin-bottom: 20px;">准备好出发了吗？</h2>
+            <p style="font-size: 21px; color: #86868b; margin-bottom: 40px;">北京，等待您的探索。</p>
+            <a href="#" class="cta-btn">预订行程</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed by AI. Images via Unsplash.</p>
+        <p>Copyright © 2024 Beijing City Guide. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 简单的滚动显现动画脚本
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
